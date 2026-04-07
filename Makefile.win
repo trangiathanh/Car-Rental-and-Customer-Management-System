@@ -1,0 +1,49 @@
+# Project: Car Rental and Customer Management
+# Makefile created by Embarcadero Dev-C++ 6.3
+
+CPP      = g++.exe -D__DEBUG__
+CC       = gcc.exe -D__DEBUG__
+WINDRES  = windres.exe
+OBJ      = Car.o CarManager.o Customer.o CustomerManager.o FileHelper.o main.o Rental.o RentalManager.o
+LINKOBJ  = Car.o CarManager.o Customer.o CustomerManager.o FileHelper.o main.o Rental.o RentalManager.o
+LIBS     = -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/lib32" -static-libgcc -m32 -g3
+INCS     = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include"
+CXXINCS  = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include/c++"
+BIN      = CarRentalandCustomerManagement.exe
+CXXFLAGS = $(CXXINCS) -m32 -g3
+CFLAGS   = $(INCS) -m32 -g3
+DEL      = C:\Program Files (x86)\Embarcadero\Dev-Cpp\devcpp.exe INTERNAL_DEL
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${DEL} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+Car.o: Car.cpp
+	$(CPP) -c Car.cpp -o Car.o $(CXXFLAGS)
+
+CarManager.o: CarManager.cpp
+	$(CPP) -c CarManager.cpp -o CarManager.o $(CXXFLAGS)
+
+Customer.o: Customer.cpp
+	$(CPP) -c Customer.cpp -o Customer.o $(CXXFLAGS)
+
+CustomerManager.o: CustomerManager.cpp
+	$(CPP) -c CustomerManager.cpp -o CustomerManager.o $(CXXFLAGS)
+
+FileHelper.o: FileHelper.cpp
+	$(CPP) -c FileHelper.cpp -o FileHelper.o $(CXXFLAGS)
+
+main.o: main.cpp
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
+
+Rental.o: Rental.cpp
+	$(CPP) -c Rental.cpp -o Rental.o $(CXXFLAGS)
+
+RentalManager.o: RentalManager.cpp
+	$(CPP) -c RentalManager.cpp -o RentalManager.o $(CXXFLAGS)
